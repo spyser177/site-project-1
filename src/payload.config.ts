@@ -66,6 +66,8 @@ export default buildConfig({
     //   3) пересобрать и передеплоить — применится автоматически при
     //      старте.
     prodMigrations: migrations,
+    // Скрипты импорта выставляют PAYLOAD_NO_PUSH=1, чтобы не синхронизировать схему
+    ...(process.env.PAYLOAD_NO_PUSH === "1" ? { push: false } : {}),
   }),
 
   sharp,

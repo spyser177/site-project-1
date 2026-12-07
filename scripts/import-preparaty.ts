@@ -389,6 +389,8 @@ async function main() {
     return;
   }
 
+  // Только Local API: без push/миграций схемы БД
+  process.env.PAYLOAD_NO_PUSH = "1";
   const { getPayload } = await import("payload");
   const { default: config } = await import("../src/payload.config");
   const payload = await getPayload({ config });
