@@ -45,6 +45,29 @@ async function getArticleRoutes() {
   }
 }
 
+async function getReferenceRoutes() {
+  try {
+    const payload = await getPayloadClient();
+    const { docs } = await payload.find({
+      collection: "pages",
+      where: { slug: { like: "medikamentoznyj-abort/" } },
+      limit: 0,
+      depth: 0,
+      select: { slug: true, updatedAt: true },
+    });
+
+    return (docs as unknown as { slug: string; updatedAt?: string | null }[]).map((page) => ({
+      url: `${siteConfig.url}/${page.slug}/`,
+      lastModified: new Date(page.updatedAt || Date.now()),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    }));
+  } catch (error) {
+    console.warn("[sitemap] Не удалось получить страницы справочника", error);
+    return [];
+  }
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes = [
     { path: "/", priority: 1 },
@@ -61,6 +84,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   const articleRoutes = await getArticleRoutes();
+  const referenceRoutes = await getReferenceRoutes();
 
-  return [...staticRoutes, ...articleRoutes];
+  return [...staticRoutes, ...referenceRoutes, ...articleRoutes];
 }

@@ -63,6 +63,17 @@ const responsiveUploadConverter: HTMLConverters = {
   },
 };
 
+const codeBlockConverter: HTMLConverters = {
+  blocks: {
+    Code: ({ node }) => {
+      const fields = (node as unknown as { fields?: { code?: string; language?: string } }).fields;
+      const code = escapeAttr(fields?.code ?? "");
+      const lang = escapeAttr(fields?.language ?? "plaintext");
+      return `<pre class="payload-richtext-code"><code class="language-${lang}">${code}</code></pre>`;
+    },
+  },
+};
+
 export function RichText({
   data,
   className = "payload-richtext",
@@ -79,6 +90,7 @@ export function RichText({
       converters: {
         ...defaultHTMLConverters,
         ...responsiveUploadConverter,
+        ...codeBlockConverter,
       },
       disableContainer: true,
     });

@@ -1,5 +1,11 @@
 import type { CollectionConfig } from "payload";
-import { HeadingFeature, lexicalEditor } from "@payloadcms/richtext-lexical";
+import {
+  BlocksFeature,
+  CodeBlock,
+  EXPERIMENTAL_TableFeature,
+  HeadingFeature,
+  lexicalEditor,
+} from "@payloadcms/richtext-lexical";
 
 /**
  * Коллекция Pages — произвольные статичные страницы сайта (главная,
@@ -75,6 +81,15 @@ export const Pages: CollectionConfig = {
         features: ({ defaultFeatures }) => [
           ...defaultFeatures.filter((feature) => feature.key !== "heading"),
           HeadingFeature({ enabledHeadingSizes: ["h1", "h2", "h3"] }),
+          EXPERIMENTAL_TableFeature(),
+          BlocksFeature({
+            blocks: [
+              CodeBlock({
+                defaultLanguage: "plaintext",
+                languages: { plaintext: "Plain Text", mermaid: "Mermaid" },
+              }),
+            ],
+          }),
         ],
       }),
     },
