@@ -89,9 +89,9 @@ function renderDrugCards(html: string): string {
   while (item) {
     const [full, attrs, title, desc] = item;
     cards.push(
-      `<a ${attrs} class="drug-card block bg-white p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow no-underline">` +
-        `<span class="block font-bold text-lg text-[var(--color-primary)]">${title}</span>` +
-        (desc.trim() ? `<span class="block mt-2 text-sm text-gray-500">${desc.trim()}</span>` : "") +
+      `<a ${attrs} class="drug-card block bg-white p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow no-underline hover:no-underline">` +
+        `<span class="block font-bold text-xl text-[#2C3E50]">${title}</span>` +
+        (desc.trim() ? `<span class="block mt-2 text-base text-gray-500">${desc.trim()}</span>` : "") +
         `</a>`,
     );
     rest = rest.slice(full.length).replace(/^\s+/, "");
