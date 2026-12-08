@@ -209,17 +209,59 @@ h3 {
 
 .payload-richtext .lexical-table-container {
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
 }
 
 .payload-richtext table {
   width: 100%;
+  min-width: 32rem;
   font-size: 0.9rem;
+  border-collapse: collapse;
+}
+
+.payload-richtext th,
+.payload-richtext td {
+  border: 0 !important;
+  border-bottom: 1px solid var(--color-border) !important;
+  padding: 0.65rem 0.9rem !important;
+  vertical-align: top;
+  text-align: left;
 }
 
 .payload-richtext th {
   background-color: var(--color-surface-muted);
   color: var(--color-primary);
-  text-align: left;
+  font-weight: 600;
+}
+
+.payload-richtext tr:last-child td {
+  border-bottom: 0 !important;
+}
+
+.payload-richtext tbody tr:nth-child(even) td {
+  background-color: color-mix(in srgb, var(--color-surface-muted) 40%, transparent);
+}
+
+.payload-richtext td p,
+.payload-richtext th p {
+  margin: 0;
+}
+
+.payload-richtext-mermaid {
+  overflow-x: auto;
+  border-radius: 1rem;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface-muted);
+  padding: 1rem;
+  text-align: center;
+}
+
+.payload-richtext-mermaid svg {
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
 }
 
 .payload-richtext hr {

@@ -6,6 +6,7 @@ import {
 import type { SerializedEditorState } from "lexical";
 import type { MediaLike } from "@/lib/media";
 import { getMediaSrcSet, RESPONSIVE_SIZES_ATTR } from "@/lib/media";
+import { MermaidEnhancer } from "@/components/MermaidEnhancer";
 
 /**
  * Рендер richText-поля Payload (Lexical) в стилизованный HTML.
@@ -101,5 +102,10 @@ export function RichText({
 
   if (!html) return null;
 
-  return <div className={className} dangerouslySetInnerHTML={{ __html: html }} />;
+  return (
+    <>
+      <div className={className} dangerouslySetInnerHTML={{ __html: html }} />
+      {html.includes("language-mermaid") && <MermaidEnhancer />}
+    </>
+  );
 }
