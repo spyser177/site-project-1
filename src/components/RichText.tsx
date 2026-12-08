@@ -75,6 +75,37 @@ const codeBlockConverter: HTMLConverters = {
   },
 };
 
+const CARD_ITEM_RE = /^<p[^>]*>\s*<a\s([^>]*)>([\s\S]*?)<\/a>\s*(?:[-–—]\s*)?([\s\S]*?)<\/p>/;
+
+function renderDrugCards(html: string): string {
+  const headingRe = /<h2[^>]*>\s*Карточки препаратов\s*<\/h2>/;
+  const match = headingRe.exec(html);
+  if (!match) return html;
+
+  const start = match.index + match[0].length;
+  let rest = html.slice(start);
+  const cards: string[] = [];
+  let item = CARD_ITEM_RE.exec(rest);
+  while (item) {
+    const [full, attrs, title, desc] = item;
+    cards.push(
+      `<a ${attrs} class="drug-card block bg-white p-4 rounded-lg shadow-sm hover:shadow-md transition-shadow no-underline">` +
+        `<span class="block font-bold text-lg text-[var(--color-primary)]">${title}</span>` +
+        (desc.trim() ? `<span class="block mt-2 text-sm text-gray-500">${desc.trim()}</span>` : "") +
+        `</a>`,
+    );
+    rest = rest.slice(full.length).replace(/^\s+/, "");
+    item = CARD_ITEM_RE.exec(rest);
+  }
+  if (cards.length === 0) return html;
+
+  return (
+    html.slice(0, start) +
+    `<div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">${cards.join("")}</div>` +
+    rest
+  );
+}
+
 export function RichText({
   data,
   className = "payload-richtext",
@@ -101,6 +132,8 @@ export function RichText({
   }
 
   if (!html) return null;
+
+  html = renderDrugCards(html);
 
   return (
     <>
