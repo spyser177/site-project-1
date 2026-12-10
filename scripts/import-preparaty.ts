@@ -213,7 +213,7 @@ function markdownToLexical(md: string, dropLinks: Set<string>): LNode {
   const children: LNode[] = [];
   let i = 0;
   const isBlockStart = (l: string) =>
-    /^(#{1,6}\s|>|\||```|---\s*$|[-*]\s|\d+\.\s)/.test(l);
+    /^(#{1,6}\s|>|\||```|~~~|---\s*$|[-*]\s|\d+\.\s)/.test(l);
 
   while (i < lines.length) {
     const line = lines[i];
@@ -222,11 +222,11 @@ function markdownToLexical(md: string, dropLinks: Set<string>): LNode {
       continue;
     }
 
-    const fence = line.match(/^```(\S*)/);
+    const fence = line.match(/^(```|~~~)(\S*)/);
     if (fence) {
       const code: string[] = [];
       i++;
-      while (i < lines.length && !lines[i].startsWith("```")) code.push(lines[i++]);
+      while (i < lines.length && !lines[i].startsWith(fence[1])) code.push(lines[i++]);
       i++;
       children.push({
         type: "block",
@@ -236,7 +236,7 @@ function markdownToLexical(md: string, dropLinks: Set<string>): LNode {
           id: randomBytes(12).toString("hex"),
           blockName: "",
           blockType: "Code",
-          language: fence[1] === "mermaid" ? "mermaid" : "plaintext",
+          language: fence[2] === "mermaid" ? "mermaid" : "plaintext",
           code: code.join("\n"),
         },
       });

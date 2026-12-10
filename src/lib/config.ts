@@ -8,7 +8,7 @@
  * UUID админ-панели НЕ входит в этот публичный конфиг (см. adminPanelUuid ниже).
  */
 export const siteConfig = {
-  name: "МедИнформ",
+  name: "Феминформ",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://example.com",
 
   phone: process.env.NEXT_PUBLIC_SITE_PHONE || "+78001234567",
@@ -19,7 +19,7 @@ export const siteConfig = {
 
   inn: process.env.NEXT_PUBLIC_SITE_INN || "0000000000",
   ogrn: process.env.NEXT_PUBLIC_SITE_OGRN || "0000000000000",
-  legalName: process.env.NEXT_PUBLIC_SITE_LEGAL_NAME || 'ООО «МедИнформ» (заглушка)',
+  legalName: process.env.NEXT_PUBLIC_SITE_LEGAL_NAME || 'ООО «Феминформ» (заглушка)',
 
   yandexMetrikaId: process.env.NEXT_PUBLIC_YANDEX_METRIKA_ID || "",
 } as const;

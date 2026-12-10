@@ -67,7 +67,7 @@ export async function Header() {
             />
           ) : (
             <span className="font-serif text-xl font-semibold text-[var(--color-primary)]">
-              Мед<span className="text-[var(--color-accent)]">Информ</span>
+              Фем<span className="text-[var(--color-accent)]">информ</span>
             </span>
           )}
         </Link>

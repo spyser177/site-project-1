@@ -9,7 +9,6 @@ export const metadata: Metadata = {
   title: "Статьи о медикаментозном прерывании беременности",
   description:
     "Статьи о мифепристоне и мизопростоле: механизм действия, подготовка, противопоказания, побочные эффекты, восстановление и ответы на частые вопросы.",
-  alternates: { canonical: "/stati" },
 };
 
 // Статьи редактируются из админ-панели (Payload), поэтому страница
@@ -17,6 +16,12 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 const ARTICLES_PER_PAGE = 6;
+
+export async function generateMetadata({ searchParams }: StatiPageProps): Promise<Metadata> {
+  const params = await searchParams;
+  const page = Math.floor(Number(params.page)) || 1;
+  return { alternates: { canonical: page > 1 ? `/stati?page=${page}` : "/stati" } };
+}
 
 interface StatiPageProps {
   searchParams: Promise<{ page?: string }>;

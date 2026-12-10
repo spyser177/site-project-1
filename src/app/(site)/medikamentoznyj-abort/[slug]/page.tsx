@@ -147,7 +147,7 @@ export default async function ReferencePage({ params }: ReferencePageProps) {
       {page.content && (
         <Section animate={false} className="pt-0">
           <div className="max-w-3xl">
-            <RichText data={page.content} />
+            <RichText data={page.content} variant="cards" />
           </div>
         </Section>
       )}

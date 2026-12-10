@@ -43,7 +43,7 @@ export async function Footer() {
         <div className="grid gap-10 md:grid-cols-4">
           <div>
             <p className="font-serif text-lg font-semibold mb-3">
-              Мед<span className="text-[var(--color-accent-light)]">Информ</span>
+              Фем<span className="text-[var(--color-accent-light)]">информ</span>
             </p>
             <p className="text-sm text-white/70 leading-relaxed">
               Информационный портал о медикаментозном прерывании беременности:

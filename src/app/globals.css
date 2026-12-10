@@ -298,3 +298,29 @@ h3 {
     border-radius: 0.75rem;
   }
 }
+
+/* Статьи Справочника: разделы-карточки в стиле «Разделы с подробными ответами» */
+.payload-richtext--cards {
+  gap: 1.5rem;
+}
+
+.payload-richtext--cards .ref-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+  padding: 1.5rem;
+}
+
+.payload-richtext--cards .ref-card > h2 {
+  padding-top: 0;
+}
+
+@media (max-width: 480px) {
+  .payload-richtext--cards .ref-card {
+    padding: 1.1rem;
+  }
+}

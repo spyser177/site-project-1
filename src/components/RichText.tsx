@@ -106,12 +106,24 @@ function renderDrugCards(html: string): string {
   );
 }
 
+function renderSectionCards(html: string): string {
+  const parts = html.split(/(?=<h2[\s>])/);
+  if (parts.length < 2) return html;
+  const [intro, ...sections] = parts;
+  return (
+    intro +
+    sections.map((section) => `<section class="ref-card">${section}</section>`).join("")
+  );
+}
+
 export function RichText({
   data,
   className = "payload-richtext",
+  variant,
 }: {
   data: SerializedEditorState | null | undefined;
   className?: string;
+  variant?: "cards";
 }) {
   if (!data) return null;
 
@@ -134,10 +146,14 @@ export function RichText({
   if (!html) return null;
 
   html = renderDrugCards(html);
+  if (variant === "cards") html = renderSectionCards(html);
 
   return (
     <>
-      <div className={className} dangerouslySetInnerHTML={{ __html: html }} />
+      <div
+        className={variant === "cards" ? `${className} payload-richtext--cards` : className}
+        dangerouslySetInnerHTML={{ __html: html }}
+      />
       {html.includes("language-mermaid") && <MermaidEnhancer />}
     </>
   );

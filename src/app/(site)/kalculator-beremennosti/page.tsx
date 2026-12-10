@@ -6,7 +6,7 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { PregnancyCalculator } from "@/components/PregnancyCalculator";
 
 export const metadata: Metadata = {
-  title: "Калькулятор беременности — рассчитать срок и дату родов | МедИнформ",
+  title: "Калькулятор беременности — рассчитать срок и дату родов | Феминформ",
   description:
     "Бесплатный калькулятор беременности онлайн: рассчитайте текущий срок, предполагаемую дату родов (ПДР) и дату выхода в декретный отпуск по дате последней менструации.",
   alternates: { canonical: "/kalculator-beremennosti" },
