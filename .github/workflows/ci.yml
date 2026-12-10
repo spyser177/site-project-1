@@ -15,6 +15,7 @@ jobs:
       # на валидации схемы datasource.
       DATABASE_URL: "postgresql://user:password@localhost:5432/med_abort_db?schema=public"
       NEXT_PUBLIC_SITE_URL: "https://example.com"
+      PAYLOAD_SECRET: "dummy_secret_for_ci_only"
 
     steps:
       - name: Checkout
