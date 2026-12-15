@@ -387,21 +387,21 @@ export default function MedikamentozniyAbortSrokiPage() {
           <p className="mt-6 text-base text-[var(--color-text)] leading-relaxed">
             Другие темы раздела: препараты —{" "}
             <Link
-              href="/medikamentoznyj-abort/preparaty/"
+              href="/medikamentoznyj-abort/preparaty"
               className="underline text-[var(--color-primary)] hover:text-[var(--color-accent-dark)]"
             >
               мифепристон и мизопростол
             </Link>
             , ограничения —{" "}
             <Link
-              href="/medikamentoznyj-abort/protivopokazaniya/"
+              href="/medikamentoznyj-abort/protivopokazaniya"
               className="underline text-[var(--color-primary)] hover:text-[var(--color-accent-dark)]"
             >
               противопоказания и последствия
             </Link>
             , восстановление —{" "}
             <Link
-              href="/medikamentoznyj-abort/posle/"
+              href="/medikamentoznyj-abort/posle"
               className="underline text-[var(--color-primary)] hover:text-[var(--color-accent-dark)]"
             >
               после медикаментозного аборта

@@ -410,21 +410,21 @@ export default function MedikamentozniyAbortBezReceptaPage() {
           <p className="mt-6 text-base text-[var(--color-text)] leading-relaxed">
             Другие темы раздела: препараты —{" "}
             <Link
-              href="/medikamentoznyj-abort/preparaty/"
+              href="/medikamentoznyj-abort/preparaty"
               className="underline text-[var(--color-primary)] hover:text-[var(--color-accent-dark)]"
             >
               мифепристон и мизопростол
             </Link>
             , сроки —{" "}
             <Link
-              href="/medikamentoznyj-abort/sroki/"
+              href="/medikamentoznyj-abort/sroki"
               className="underline text-[var(--color-primary)] hover:text-[var(--color-accent-dark)]"
             >
               до какого срока делают медикаментозный аборт
             </Link>
             , восстановление —{" "}
             <Link
-              href="/medikamentoznyj-abort/posle/"
+              href="/medikamentoznyj-abort/posle"
               className="underline text-[var(--color-primary)] hover:text-[var(--color-accent-dark)]"
             >
               после медикаментозного аборта

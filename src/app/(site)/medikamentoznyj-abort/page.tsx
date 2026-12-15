@@ -16,31 +16,31 @@ export const metadata: Metadata = {
 
 const sections: { href: string; title: string; description: string }[] = [
   {
-    href: "/medikamentoznyj-abort/sroki/",
+    href: "/medikamentoznyj-abort/sroki",
     title: "До какого срока делают медикаментозный аборт",
     description:
       "Акушерский срок и срок от зачатия с таблицей пересчёта, почему в разных источниках пишут то 6, то 7 недель, и что делать, если срок уже больше.",
   },
   {
-    href: "/medikamentoznyj-abort/posle/",
+    href: "/medikamentoznyj-abort/posle",
     title: "После медикаментозного аборта",
     description:
       "Выделения, месячные после процедуры, боли и кровотечение: где граница нормы, когда возвращается цикл и через сколько можно планировать беременность.",
   },
   {
-    href: "/medikamentoznyj-abort/preparaty/",
+    href: "/medikamentoznyj-abort/preparaty",
     title: "Мифепристон и мизопростол",
     description:
       "Как действуют оба препарата, зачем нужны две таблетки с перерывом и почему доза мифепристона 10 мг для прерывания беременности не подходит.",
   },
   {
-    href: "/medikamentoznyj-abort/bez-recepta/",
+    href: "/medikamentoznyj-abort/bez-recepta",
     title: "Можно ли купить без рецепта",
     description:
       "Препарат в аптеках есть, но рецептурный статус не обойти: что реально отпускают свободно и чем экстренная контрацепция отличается от аборта.",
   },
   {
-    href: "/medikamentoznyj-abort/protivopokazaniya/",
+    href: "/medikamentoznyj-abort/protivopokazaniya",
     title: "Противопоказания и последствия",
     description:
       "Кому метод не подходит, какие осложнения бывают и что повышает риск — с разбором четырёх частых мифов.",
@@ -130,7 +130,7 @@ export default function MedikamentozniyAbortHubPage() {
           <p className="mt-4 text-base text-[var(--color-text)] leading-relaxed">
             Подробнее:{" "}
             <Link
-              href="/medikamentoznyj-abort/sroki/"
+              href="/medikamentoznyj-abort/sroki"
               className="underline text-[var(--color-primary)] hover:text-[var(--color-accent-dark)]"
             >
               до какого срока делают медикаментозный аборт, разница акушерского срока и срока от
@@ -204,7 +204,7 @@ export default function MedikamentozniyAbortHubPage() {
             бессмысленен — ХГЧ падает постепенно, полоска остаётся слабой до двух-трёх недель. Что
             считать нормой в первые дни и когда идти на контроль, разобрано отдельно:{" "}
             <Link
-              href="/medikamentoznyj-abort/posle/"
+              href="/medikamentoznyj-abort/posle"
               className="underline text-[var(--color-primary)] hover:text-[var(--color-accent-dark)]"
             >
               после медикаментозного аборта

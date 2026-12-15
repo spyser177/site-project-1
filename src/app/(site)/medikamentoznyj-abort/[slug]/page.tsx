@@ -51,7 +51,7 @@ export async function generateMetadata({ params }: ReferencePageProps): Promise<
 
   const title = page.metaTitle || page.title || undefined;
   const description = page.metaDescription || undefined;
-  const canonical = `/${SECTION_PREFIX}/${slug}/`;
+  const canonical = `/${SECTION_PREFIX}/${slug}`;
 
   return {
     title,
@@ -95,7 +95,7 @@ export default async function ReferencePage({ params }: ReferencePageProps) {
                 "@type": "ListItem",
                 position: 3,
                 name: "Препараты",
-                item: `${siteConfig.url}/${SECTION_PREFIX}/preparaty/`,
+                item: `${siteConfig.url}/${SECTION_PREFIX}/preparaty`,
               },
             ]),
         { "@type": "ListItem", position: isHub ? 3 : 4, name: page.title },
@@ -124,7 +124,7 @@ export default async function ReferencePage({ params }: ReferencePageProps) {
             <>
               <span>/</span>
               <Link
-                href={`/${SECTION_PREFIX}/preparaty/`}
+                href={`/${SECTION_PREFIX}/preparaty`}
                 className="hover:text-[var(--color-primary)]"
               >
                 Препараты

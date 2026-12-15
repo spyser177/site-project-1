@@ -847,21 +847,21 @@ export default function MedikamentozniyAbortPoslePage() {
           <p className="mt-6 text-base text-[var(--color-text)] leading-relaxed">
             Другие темы раздела: сроки —{" "}
             <Link
-              href="/medikamentoznyj-abort/sroki/"
+              href="/medikamentoznyj-abort/sroki"
               className="underline text-[var(--color-primary)] hover:text-[var(--color-accent-dark)]"
             >
               до какого срока делают медикаментозный аборт
             </Link>
             , препараты —{" "}
             <Link
-              href="/medikamentoznyj-abort/preparaty/"
+              href="/medikamentoznyj-abort/preparaty"
               className="underline text-[var(--color-primary)] hover:text-[var(--color-accent-dark)]"
             >
               мифепристон и мизопростол
             </Link>
             , ограничения —{" "}
             <Link
-              href="/medikamentoznyj-abort/protivopokazaniya/"
+              href="/medikamentoznyj-abort/protivopokazaniya"
               className="underline text-[var(--color-primary)] hover:text-[var(--color-accent-dark)]"
             >
               противопоказания и последствия

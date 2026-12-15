@@ -57,7 +57,7 @@ async function getReferenceRoutes() {
     });
 
     return (docs as unknown as { slug: string; updatedAt?: string | null }[]).map((page) => ({
-      url: `${siteConfig.url}/${page.slug}/`,
+      url: `${siteConfig.url}/${page.slug}`,
       lastModified: new Date(page.updatedAt || Date.now()),
       changeFrequency: "monthly" as const,
       priority: 0.7,
