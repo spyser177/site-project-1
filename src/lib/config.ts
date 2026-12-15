@@ -12,7 +12,7 @@ export const siteConfig = {
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://feminform.com",
 
   phone: process.env.NEXT_PUBLIC_SITE_PHONE || "+79653202451",
-  email: process.env.NEXT_PUBLIC_SITE_EMAIL || "info@feminform.com",
+  email: process.env.NEXT_PUBLIC_SITE_EMAIL || "mifepriston77@gmail.com",
   telegram: process.env.NEXT_PUBLIC_SITE_TELEGRAM || "https://telegram.me/mfstoncom",
   whatsapp: process.env.NEXT_PUBLIC_SITE_WHATSAPP || "https://wa.me/79653202451",
   address: process.env.NEXT_PUBLIC_SITE_ADDRESS || "Адрес будет указан позднее",
