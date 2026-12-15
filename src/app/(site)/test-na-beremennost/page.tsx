@@ -7,7 +7,7 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { PregnancyTestCalculator } from "@/components/PregnancyTestCalculator";
 
 export const metadata: Metadata = withSocial({
-  title: "Когда делать тест на беременность — калькулятор оптимального дня | Феминформ",
+  title: "Когда делать тест на беременность — калькулятор оптимального дня",
   description:
     "Рассчитайте оптимальный день для теста на беременность по дате последней менструации и длине цикла, чтобы результат был максимально достоверным.",
   alternates: { canonical: "/test-na-beremennost" },
