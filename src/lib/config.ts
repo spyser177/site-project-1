@@ -9,12 +9,12 @@
  */
 export const siteConfig = {
   name: "Феминформ",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://example.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://feminform.com",
 
-  phone: process.env.NEXT_PUBLIC_SITE_PHONE || "+78001234567",
-  email: process.env.NEXT_PUBLIC_SITE_EMAIL || "info@example.com",
-  telegram: process.env.NEXT_PUBLIC_SITE_TELEGRAM || "https://t.me/example",
-  whatsapp: process.env.NEXT_PUBLIC_SITE_WHATSAPP || "https://wa.me/78001234567",
+  phone: process.env.NEXT_PUBLIC_SITE_PHONE || "+79653202451",
+  email: process.env.NEXT_PUBLIC_SITE_EMAIL || "info@feminform.com",
+  telegram: process.env.NEXT_PUBLIC_SITE_TELEGRAM || "https://telegram.me/mfstoncom",
+  whatsapp: process.env.NEXT_PUBLIC_SITE_WHATSAPP || "https://wa.me/79653202451",
   address: process.env.NEXT_PUBLIC_SITE_ADDRESS || "Адрес будет указан позднее",
 
   inn: process.env.NEXT_PUBLIC_SITE_INN || "0000000000",
