@@ -50,3 +50,8 @@ public/media/
 # zero-downtime deploy runtime state (генерируется scripts/zero-downtime-deploy.sh на сервере)
 /static-cache/
 .deploy_active_port
+
+# static site generator output (build.py)
+/output/
+
+.config/
