@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { withSocial } from "@/lib/seo";
 import Link from "next/link";
+import { JsonLd, breadcrumbJsonLd, collectionPageJsonLd } from "@/lib/jsonld";
 import { Section } from "@/components/Section";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Card } from "@/components/Card";
@@ -26,6 +27,9 @@ export const metadata: Metadata = withSocial({
 });
 export default function CalculatorsHubPage() {
   return (
+    <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Калькуляторы", path: "/calculators" }])} />
+      <JsonLd data={collectionPageJsonLd({ name: "Калькулятор — тест на беременность и срок беременности", description: "Полезные инструменты для определения оптимального дня теста и расчёта срока беременности.", path: "/calculators", items: calculators.map((c) => ({ name: c.title, path: c.href })) })} />
     <Section animate={false} className="pt-14 sm:pt-20">
       <SectionHeading
         as="h1"
@@ -52,5 +56,6 @@ export default function CalculatorsHubPage() {
         ))}
       </div>
     </Section>
+    </>
   );
 }

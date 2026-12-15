@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { withSocial } from "@/lib/seo";
 import Link from "next/link";
+import { JsonLd, breadcrumbJsonLd } from "@/lib/jsonld";
 import { Section } from "@/components/Section";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Card } from "@/components/Card";
@@ -94,6 +95,7 @@ export default function MedikamentozniyAbortHubPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Справочник", path: "/medikamentoznyj-abort" }])} />
 
       <Section animate={false} className="pt-14 sm:pt-20">
         <SectionHeading as="h1" title={PAGE_TITLE} />

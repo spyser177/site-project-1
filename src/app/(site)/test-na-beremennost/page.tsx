@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { withSocial } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
+import { JsonLd, breadcrumbJsonLd, webApplicationJsonLd } from "@/lib/jsonld";
 import { Section } from "@/components/Section";
 import { SectionHeading } from "@/components/SectionHeading";
 import { PregnancyTestCalculator } from "@/components/PregnancyTestCalculator";
@@ -17,6 +18,9 @@ export const dynamic = "force-dynamic";
 
 export default function PregnancyTestPage() {
   return (
+    <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Калькуляторы", path: "/calculators" }, { name: "Тест на беременность", path: "/test-na-beremennost" }])} />
+      <JsonLd data={webApplicationJsonLd({ name: "Когда делать тест на беременность — калькулятор оптимального дня", description: "Рассчитайте оптимальный день для теста на беременность по дате последней менструации и длине цикла.", path: "/test-na-beremennost" })} />
     <Section animate={false} className="pt-14 sm:pt-20">
       <SectionHeading
         as="h1"
@@ -59,5 +63,6 @@ export default function PregnancyTestPage() {
         точных расчётов и оценки состояния здоровья обратитесь к врачу.
       </p>
     </Section>
+    </>
   );
 }

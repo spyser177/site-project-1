@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { withSocial } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
+import { JsonLd, breadcrumbJsonLd, webApplicationJsonLd } from "@/lib/jsonld";
 import { Section } from "@/components/Section";
 import { SectionHeading } from "@/components/SectionHeading";
 import { PregnancyCalculator } from "@/components/PregnancyCalculator";
@@ -20,6 +21,9 @@ export const dynamic = "force-dynamic";
 
 export default function PregnancyCalculatorPage() {
   return (
+    <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Калькуляторы", path: "/calculators" }, { name: "Калькулятор беременности", path: "/kalculator-beremennosti" }])} />
+      <JsonLd data={webApplicationJsonLd({ name: "Калькулятор беременности", description: "Бесплатный калькулятор беременности онлайн: текущий срок, предполагаемая дата родов (ПДР) и дата выхода в декретный отпуск по дате последней менструации.", path: "/kalculator-beremennosti" })} />
     <Section animate={false} className="pt-14 sm:pt-20">
       <SectionHeading
         as="h1"
@@ -68,5 +72,6 @@ export default function PregnancyCalculatorPage() {
         </p>
       </div>
     </Section>
+    </>
   );
 }
