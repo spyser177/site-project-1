@@ -73,6 +73,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes = [
     { path: "/", priority: 1 },
     { path: "/medikamentoznyj-abort", priority: 0.9 },
+    { path: "/medikamentoznyj-abort/sroki", priority: 0.8 },
+    { path: "/medikamentoznyj-abort/posle", priority: 0.8 },
+    { path: "/medikamentoznyj-abort/bez-recepta", priority: 0.8 },
+    { path: "/medikamentoznyj-abort/protivopokazaniya", priority: 0.8 },
     { path: "/stati", priority: 0.7 },
     { path: "/kalculator-beremennosti", priority: 0.8 },
     { path: "/calculators", priority: 0.8 },
