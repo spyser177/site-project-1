@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/seo";
 import Link from "next/link";
 import { Section } from "@/components/Section";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -6,13 +7,12 @@ import { SectionHeading } from "@/components/SectionHeading";
 const PAGE_TITLE = "Можно ли купить таблетки для аборта без рецепта";
 const LAST_REVIEWED = "2026-10-27";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: "Можно ли купить мифепристон без рецепта — прямой ответ",
   description:
     "Нет, мифепристон и мизопростол рецептурные. Разбираем, что лежит в аптеках, чем 10 мг отличаются от абортивной дозы и что отпускают свободно.",
   alternates: { canonical: "/medikamentoznyj-abort/bez-recepta" },
-};
-
+});
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "MedicalWebPage",

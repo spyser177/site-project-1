@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/seo";
 import Link from "next/link";
 import { Section } from "@/components/Section";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -17,13 +18,12 @@ const calculators = [
   },
 ];
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: "Калькулятор — тест на беременность и срок беременности | Феминформ",
   description:
     "Полезные инструменты для определения оптимального дня теста и расчёта срока беременности: калькулятор теста на беременность и калькулятор срока беременности.",
   alternates: { canonical: "/calculators" },
-};
-
+});
 export default function CalculatorsHubPage() {
   return (
     <Section animate={false} className="pt-14 sm:pt-20">

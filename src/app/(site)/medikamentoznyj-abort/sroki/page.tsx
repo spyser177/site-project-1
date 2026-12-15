@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/seo";
 import Link from "next/link";
 import { Section } from "@/components/Section";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -6,13 +7,12 @@ import { SectionHeading } from "@/components/SectionHeading";
 const PAGE_TITLE = "До какого срока делают медикаментозный аборт";
 const LAST_REVIEWED = "2026-10-27";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: "До какого срока делают медикаментозный аборт: 42 дня",
   description:
     "До 42 дней аменореи — это 6 недель от первого дня месячных. Разница акушерского срока и срока от зачатия, таблица пересчёта.",
   alternates: { canonical: "/medikamentoznyj-abort/sroki" },
-};
-
+});
 const recalcTable: { weeks: number; days: number; fromConception: string }[] = [
   { weeks: 4, days: 28, fromConception: "2 недели" },
   { weeks: 5, days: 35, fromConception: "3 недели" },

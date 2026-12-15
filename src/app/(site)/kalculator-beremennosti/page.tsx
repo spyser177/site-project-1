@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { Section } from "@/components/Section";
 import { SectionHeading } from "@/components/SectionHeading";
 import { PregnancyCalculator } from "@/components/PregnancyCalculator";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: "Калькулятор беременности — рассчитать срок и дату родов | Феминформ",
   description:
     "Бесплатный калькулятор беременности онлайн: рассчитайте текущий срок, предполагаемую дату родов (ПДР) и дату выхода в декретный отпуск по дате последней менструации.",
   alternates: { canonical: "/kalculator-beremennosti" },
-};
-
+});
 // SSR на каждый запрос (как и другие страницы — см. next.config.ts/headers()).
 // Без этого Next.js пререндерит страницу статически при сборке и "запекает"
 // в HTML значение NEXT_PUBLIC_SITE_PHONE из Header/Footer на момент билда —

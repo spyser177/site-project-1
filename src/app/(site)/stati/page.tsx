@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/seo";
 import { Section } from "@/components/Section";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ArticleCard, type ArticleCardData } from "@/components/ArticleCard";
@@ -14,12 +15,12 @@ const ARTICLES_PER_PAGE = 6;
 export async function generateMetadata({ searchParams }: StatiPageProps): Promise<Metadata> {
   const params = await searchParams;
   const page = Math.floor(Number(params.page)) || 1;
-  return {
+  return withSocial({
     title: "Статьи о медикаментозном прерывании беременности",
     description:
       "Статьи о мифепристоне и мизопростоле: механизм действия, подготовка, противопоказания, побочные эффекты, восстановление и ответы на частые вопросы.",
     alternates: { canonical: page > 1 ? `/stati?page=${page}` : "/stati" },
-  };
+  });
 }
 
 interface StatiPageProps {

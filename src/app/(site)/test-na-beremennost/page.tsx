@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { Section } from "@/components/Section";
 import { SectionHeading } from "@/components/SectionHeading";
 import { PregnancyTestCalculator } from "@/components/PregnancyTestCalculator";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: "Когда делать тест на беременность — калькулятор оптимального дня | Феминформ",
   description:
     "Рассчитайте оптимальный день для теста на беременность по дате последней менструации и длине цикла, чтобы результат был максимально достоверным.",
   alternates: { canonical: "/test-na-beremennost" },
-};
-
+});
 // SSR на каждый запрос — см. комментарий в kalculator-beremennosti/page.tsx.
 export const dynamic = "force-dynamic";
 

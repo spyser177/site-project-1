@@ -56,6 +56,7 @@ export async function generateMetadata({
       title,
       description,
       type: "article",
+      url: `/stati/${article.slug}`,
       publishedTime: article.publishedAt || article.createdAt || undefined,
     },
   };

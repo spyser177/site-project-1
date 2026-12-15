@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/seo";
 import Link from "next/link";
 import { Section } from "@/components/Section";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -6,13 +7,12 @@ import { SectionHeading } from "@/components/SectionHeading";
 const PAGE_TITLE = "После медикаментозного аборта: что происходит с организмом";
 const LAST_REVIEWED = "2026-10-27";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: "После медикаментозного аборта: что происходит с организмом",
   description:
     "Сколько идут выделения, когда приходят месячные, какие боли — норма, а когда звонить врачу немедленно. Разбор по клиническим протоколам.",
   alternates: { canonical: "/medikamentoznyj-abort/posle" },
-};
-
+});
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "MedicalWebPage",

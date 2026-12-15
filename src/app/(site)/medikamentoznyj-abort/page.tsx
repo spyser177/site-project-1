@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/seo";
 import Link from "next/link";
 import { Section } from "@/components/Section";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -7,13 +8,12 @@ import { Card } from "@/components/Card";
 const PAGE_TITLE = "Медикаментозный аборт: ответы на вопросы";
 const LAST_REVIEWED = "2026-10-27";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: "Медикаментозный аборт: сроки, препараты, последствия",
   description:
     "Медикаментозный аборт: до какого срока делают, как проходит процедура, эффективность, боль, когда срочно к врачу. Материал проверен по клинрекомендациям МЗ РФ.",
   alternates: { canonical: "/medikamentoznyj-abort" },
-};
-
+});
 const sections: { href: string; title: string; description: string }[] = [
   {
     href: "/medikamentoznyj-abort/sroki",

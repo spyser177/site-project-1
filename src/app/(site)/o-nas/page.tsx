@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/seo";
 import Link from "next/link";
 import type { SerializedEditorState } from "lexical";
 import { Section } from "@/components/Section";
@@ -58,11 +59,11 @@ async function getHeroImage(): Promise<MediaLike | null> {
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getONasPage();
-  return {
+  return withSocial({
     title: page?.metaTitle ?? DEFAULTS.metaTitle,
     description: page?.metaDescription ?? DEFAULTS.metaDescription,
     alternates: { canonical: "/o-nas" },
-  };
+  });
 }
 
 const principles: { icon: IconName; title: string; text: string }[] = [

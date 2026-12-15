@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/seo";
 import Link from "next/link";
 import { Button } from "@/components/Button";
 import { Card } from "@/components/Card";
@@ -17,13 +18,12 @@ import type { SerializedEditorState } from "lexical";
 // из админки.
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: "Медикаментозное прерывание беременности: мифепристон, мизопростол",
   description:
     "Медикаментозное прерывание беременности: как действуют мифепристон и мизопростол, эффективность 95–98,9%, подготовка, восстановление и ответы на частые вопросы.",
   alternates: { canonical: "/" },
-};
-
+});
 interface HomePageGlobal {
   hero_title?: string | null;
   hero_subtitle?: string | null;

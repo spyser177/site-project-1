@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/seo";
 import type { SerializedEditorState } from "lexical";
 import { Section } from "@/components/Section";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -36,12 +37,12 @@ async function getPrivacyPolicyPage(): Promise<PageDoc | null> {
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPrivacyPolicyPage();
-  return {
+  return withSocial({
     title: page?.metaTitle ?? DEFAULTS.metaTitle,
     description: page?.metaDescription ?? DEFAULTS.metaDescription,
     alternates: { canonical: "/privacy-policy" },
     robots: { index: true, follow: true },
-  };
+  });
 }
 
 export default async function PrivacyPolicyPage() {

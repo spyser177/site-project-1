@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/seo";
 import Link from "next/link";
 import { Section } from "@/components/Section";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -6,13 +7,12 @@ import { SectionHeading } from "@/components/SectionHeading";
 const PAGE_TITLE = "Медикаментозный аборт: противопоказания, риски и последствия";
 const LAST_REVIEWED = "2026-10-27";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSocial({
   title: "Медикаментозный аборт: противопоказания, риски, последствия",
   description:
     "Противопоказания к медикаментозному аборту, осложнения и их причины, восстановление цикла и риски для фертильности. По инструкциям и клинрекомендациям.",
   alternates: { canonical: "/medikamentoznyj-abort/protivopokazaniya" },
-};
-
+});
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "MedicalWebPage",

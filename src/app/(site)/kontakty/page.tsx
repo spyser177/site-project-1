@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSocial } from "@/lib/seo";
 import { Section } from "@/components/Section";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Card } from "@/components/Card";
@@ -56,11 +57,11 @@ async function getData() {
 
 export async function generateMetadata(): Promise<Metadata> {
   const { page } = await getData();
-  return {
+  return withSocial({
     title: page?.metaTitle ?? DEFAULTS.metaTitle,
     description: page?.metaDescription ?? DEFAULTS.metaDescription,
     alternates: { canonical: "/kontakty" },
-  };
+  });
 }
 
 export default async function KontaktyPage() {
