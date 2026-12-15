@@ -77,7 +77,7 @@ export default async function KontaktyPage() {
   const address = settings.address || siteConfig.address;
 
   const contactItems: { icon: IconName; label: string; value: string; href: string; goal: string }[] = [
-    { icon: "mapPin", label: "Адрес", value: address, href: "#", goal: "address_view" },
+    { icon: "mapPin", label: "Адрес", value: address, href: "", goal: "address_view" },
     { icon: "phone", label: "Телефон", value: phone, href: phoneHref(phone), goal: "phone_click" },
     { icon: "mail", label: "Email", value: email, href: `mailto:${email}`, goal: "email_click" },
     { icon: "telegram", label: "Telegram", value: "Написать в Telegram", href: telegram, goal: "telegram_click" },
@@ -140,10 +140,12 @@ export default async function KontaktyPage() {
       <div className="grid md:grid-cols-2 gap-10">
         <div>
           <div className="space-y-3">
-            {contactItems.map((item) => (
-              <a
+            {contactItems.map((item) => {
+              const Tag = item.href ? "a" : "div";
+              return (
+              <Tag
                 key={item.label}
-                href={item.href}
+                {...(item.href ? { href: item.href } : {})}
                 target={item.href.startsWith("http") ? "_blank" : undefined}
                 rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
                 className="flex items-center gap-4 p-4 rounded-2xl border border-[var(--color-border)] hover:border-[var(--color-primary)] transition-colors bg-[var(--color-surface)]"
@@ -159,8 +161,9 @@ export default async function KontaktyPage() {
                   <p className="text-xs text-[var(--color-muted)]">{item.label}</p>
                   <p className="font-medium text-[var(--color-text)]">{item.value}</p>
                 </div>
-              </a>
-            ))}
+              </Tag>
+              );
+            })}
           </div>
 
           <p className="mt-4 text-xs text-[var(--color-muted)]">

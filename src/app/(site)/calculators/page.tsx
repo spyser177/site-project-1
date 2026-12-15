@@ -34,7 +34,7 @@ export default function CalculatorsHubPage() {
       <SectionHeading
         as="h1"
         eyebrow="Инструменты"
-        title="Калькулятор"
+        title="Калькуляторы беременности и тест на беременность"
         description="Полезные инструменты для определения оптимального дня теста и расчёта срока беременности."
       />
 
