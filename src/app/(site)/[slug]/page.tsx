@@ -5,7 +5,7 @@ import { Section } from "@/components/Section";
 import { SectionHeading } from "@/components/SectionHeading";
 import { RichText } from "@/components/RichText";
 import { getPayloadClient } from "@/lib/payload";
-import { getMediaUrl } from "@/lib/media";
+import { getMediaAlt, getMediaUrl } from "@/lib/media";
 
 /**
  * Универсальный шаблон для НОВЫХ страниц, созданных в Payload (коллекция
@@ -74,7 +74,7 @@ export default async function GenericPage({ params }: PagePageProps) {
         />
         {imageUrl && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={imageUrl} alt="" className="mt-8 w-full rounded-2xl object-cover max-h-96" />
+          <img src={imageUrl} alt={getMediaAlt(page.image ?? null, "Медицинские препараты")} className="mt-8 w-full rounded-2xl object-cover max-h-96" />
         )}
       </Section>
 
