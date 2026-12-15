@@ -20,6 +20,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
   verification: {
     yandex: "a830340fde9ba796",
+    google: "-TBnZTGN4fF98anWNY3VqiATTPF_pJMADoGrxVqB2nY",
   },
   openGraph: {
     type: "website",
