@@ -69,16 +69,19 @@ async function getReferenceRoutes() {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  // lastModified для статических страниц не указываем (не время сборки)
   const staticRoutes = [
     { path: "/", priority: 1 },
+    { path: "/medikamentoznyj-abort", priority: 0.9 },
     { path: "/stati", priority: 0.7 },
     { path: "/kalculator-beremennosti", priority: 0.8 },
+    { path: "/calculators", priority: 0.8 },
+    { path: "/test-na-beremennost", priority: 0.8 },
     { path: "/o-nas", priority: 0.7 },
     { path: "/kontakty", priority: 0.7 },
     { path: "/privacy-policy", priority: 0.3 },
   ].map(({ path, priority }) => ({
     url: `${siteConfig.url}${path}`,
-    lastModified: new Date(),
     changeFrequency: "monthly" as const,
     priority,
   }));
@@ -86,5 +89,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const articleRoutes = await getArticleRoutes();
   const referenceRoutes = await getReferenceRoutes();
 
-  return [...staticRoutes, ...referenceRoutes, ...articleRoutes];
+  const unique = new Map<string, MetadataRoute.Sitemap[number]>();
+  for (const entry of [...staticRoutes, ...referenceRoutes, ...articleRoutes]) {
+    const url = entry.url.length > 1 ? entry.url.replace(/\/+$/, "") : entry.url;
+    if (!unique.has(url)) unique.set(url, { ...entry, url });
+  }
+  return [...unique.values()];
 }
