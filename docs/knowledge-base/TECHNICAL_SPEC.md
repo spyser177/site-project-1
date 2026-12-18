@@ -102,6 +102,15 @@ Gcore CDN: ПРИОСТАНОВЛЕН (Suspend), не удалён; CDN Integrat
 └── .env                           (секреты, в git не коммитится)
 ```
 
+**Добавлено 15.12.2026:**
+
+| Файл | Назначение |
+|---|---|
+| src/lib/seo.ts | withSocial: OG/Twitter-метаданные |
+| src/lib/jsonld.tsx | хелперы JSON-LD |
+| src/app/robots.ts | динамический robots.txt |
+| src/lib/config.ts | siteConfig: контакты, email |
+
 ### Основные таблицы БД
 `articles`, `pages`, `media`, `users`, `home_page`, `home_page_advantages`, `home_page_faq`, `home_page_reviews`, `header_settings`, `footer_settings`, `site_settings`. Редактирование прямым SQL допустимо (так делали для отзывов/CTA/тире), но **только после `pg_dump`**.
 
@@ -241,3 +250,17 @@ v-rebuild-web-domain sites1 feminform.com
 
 ---
 
+
+---
+
+## 5b. SEO-аудит 15.12.2026
+
+- **Каноническая форма URL:** без слеша (canonical, og:url, sitemap, внутренние ссылки); петля редиректов устранена. Коммит `4efbd46`.
+- **Sitemap:** 31 URL (13 статических, 8 из БД, 10 статей), собирается из всех маршрутов с дедупликацией; lastmod из БД. Включены файловые подстраницы /medikamentoznyj-abort/*.
+- **Контакты:** единый источник `siteConfig` (src/lib/config.ts) + `.env`; плейсхолдеры убраны. Email: mifepriston77@gmail.com (SMTP_USER не менялся).
+- **OG/Twitter:** хелпер `withSocial` (src/lib/seo.ts), уникальные теги на каждой странице.
+- **Title:** бренд добавляет только template; на главной бренда в title нет (осознанно).
+- **JSON-LD:** хелперы в src/lib/jsonld.tsx: BreadcrumbList, WebApplication, CollectionPage. FAQPage не добавляется без видимого FAQ. На /calculators title и JSON-LD синхронизированы с H1. Валидация не проверена.
+- **Alt:** нейтральные описания; добавлен alt для картинок страниц.
+- **robots.txt:** динамический (src/app/robots.ts); скрытый путь админки убран.
+- **Мелочи:** убран пустой якорь # на /kontakty; H1 на /calculators уточнён.
